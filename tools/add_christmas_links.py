@@ -16,8 +16,12 @@ Implementation notes:
     link is supposed to pass, so the URL stays literal in the source.
   - The wording is neutral ("More browser games") rather than promotional, so
     it does not read as an ad slot.
+  - Every page of every site is covered, not just the home page. These sites
+    have roughly 1,800 pages between them and the inner pages carry most of
+    the organic traffic, so a home-page-only link would leave most of that
+    traffic on the table.
 
-Run:  py tools\add_christmas_links.py [--dry-run]
+Run:  py tools/add_christmas_links.py [--dry-run] [--home-only]
 """
 from __future__ import annotations
 
@@ -42,80 +46,133 @@ SNIPPET = (
 )
 
 # Every site in the network, mapped to the local checkout that builds it.
-# Each entry is (path relative to D:\yy, the page the link goes on).
 SITES = [
-    ("helpingyourboyfriend", "index.html"),
-    ("zelisracing", "index.html"),
-    ("pufferparty", "index.html"),
-    ("everylastgrain", "index.html"),
-    ("noillirk", "index.html"),
-    ("throwfoodforanimals", "index.html"),
-    ("adatewithdeath", "index.html"),
-    ("crowdict", "index.html"),
-    ("pokemonarena2d", "index.html"),
-    ("pokebonk1", "index.html"),
-    ("dummywar", "index.html"),
-    ("youarehamster", "index.html"),
-    ("udontgetit", "index.html"),
-    ("thebigwalk", "index.html"),
-    ("suzysays", "index.html"),
-    ("streetleaguefootball", "index.html"),
-    ("radiantoptimizer", "index.html"),
-    ("prisonersvn", "index.html"),
-    ("pokesurvivor", "index.html"),
-    ("pokemonsurvivor", "index.html"),
-    ("packchoicer", "index.html"),
-    ("noomiclone", "index.html"),
-    ("noillirk2", "index.html"),
-    ("chibichu", "index.html"),
-    ("extremedemongacha", "index.html"),
-    ("unrpa\\cloudfare-kingdomofmarionettes", "index.html"),
+    "helpingyourboyfriend",
+    "zelisracing",
+    "pufferparty",
+    "everylastgrain",
+    "noillirk",
+    "throwfoodforanimals",
+    "adatewithdeath",
+    "crowdict",
+    "pokemonarena2d",
+    "pokebonk1",
+    "dummywar",
+    "youarehamster",
+    "udontgetit",
+    "thebigwalk",
+    "suzysays",
+    "streetleaguefootball",
+    "radiantoptimizer",
+    "prisonersvn",
+    "pokesurvivor",
+    "pokemonsurvivor",
+    "packchoicer",
+    "noomiclone",
+    "noillirk2",
+    "chibichu",
+    "extremedemongacha",
+    "unrpa\\cloudfare-kingdomofmarionettes",
 ]
 
+# Directories that hold no published pages. The .tmp* and profile directories
+# are browser-profile leftovers and build scratch space; touching them would
+# add noise to the repository for pages nobody ever sees.
+SKIP_DIRS = {
+    ".git", "node_modules", "dist", "_site", "out", "build", "_build",
+    ".next", ".min", ".openai", "guide-content", "tools", ".wrangler",
+    "__pycache__", ".deploy-staging", ".github", "public", "src",
+    "_scratch", "_build", "site",
+}
+
 ROOT = Path(r"D:\yy")
+
+
+def site_pages(rel_dir: str, home_only: bool) -> list[Path]:
+    """Every publishable HTML page of a site, home page first."""
+    base = ROOT / rel_dir
+    if not base.is_dir():
+        return []
+
+    if home_only:
+        home = base / "index.html"
+        return [home] if home.is_file() else []
+
+    pages: list[Path] = []
+    for path in base.rglob("*.html"):
+        rel_parts = path.relative_to(base).parts
+        # Any dot-prefixed directory is scratch space or a tool profile, never
+        # a published page.
+        if any(part.startswith(".") or part in SKIP_DIRS for part in rel_parts):
+            continue
+        # A .bak file is a leftover copy, not a published page.
+        if path.name.endswith(".bak"):
+            continue
+        pages.append(path)
+
+    home = base / "index.html"
+    pages = [p for p in pages if p != home]
+    if home.is_file():
+        pages.insert(0, home)
+    return pages
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument(
+        "--home-only",
+        action="store_true",
+        help="Only touch the home page of each site.",
+    )
     args = ap.parse_args()
 
     changed: list[str] = []
     skipped: list[str] = []
 
-    for rel_dir, page_name in SITES:
-        path = ROOT / rel_dir / page_name
-        if not path.is_file():
-            skipped.append(f"{rel_dir}: no {page_name}")
+    for rel_dir in SITES:
+        pages = site_pages(rel_dir, args.home_only)
+        if not pages:
+            skipped.append(f"{rel_dir}: no pages found")
             continue
 
-        html = path.read_text(encoding="utf-8")
+        for path in pages:
+            rel = path.relative_to(ROOT).as_posix()
 
-        if MARKER in html:
-            skipped.append(f"{rel_dir}: link already present")
-            continue
+            try:
+                html = path.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                skipped.append(f"{rel}: not utf-8")
+                continue
 
-        m = re.search(r"</footer>", html)
-        if not m:
-            skipped.append(f"{rel_dir}: no </footer> to anchor to")
-            continue
+            if MARKER in html:
+                continue
 
-        # Insert just before the closing footer tag.
-        new_html = html[: m.start()] + SNIPPET + html[m.start() :]
+            m = re.search(r"</footer>", html)
+            if not m:
+                skipped.append(f"{rel}: no </footer> to anchor to")
+                continue
 
-        if args.dry_run:
-            changed.append(f"{rel_dir}/{page_name} (would change)")
-        else:
-            path.write_text(new_html, encoding="utf-8")
-            changed.append(f"{rel_dir}/{page_name}")
+            # Insert just before the closing footer tag.
+            new_html = html[: m.start()] + SNIPPET + html[m.start() :]
 
-    print("=== CHANGED ===" if changed else "=== CHANGED: none ===")
-    for c in changed:
+            if args.dry_run:
+                changed.append(rel)
+            else:
+                path.write_text(new_html, encoding="utf-8")
+                changed.append(rel)
+
+    print(f"=== CHANGED: {len(changed)} ===")
+    for c in changed[:40]:
         print("  ", c)
+    if len(changed) > 40:
+        print(f"   ... and {len(changed) - 40} more")
 
-    print("\n=== SKIPPED ===" if skipped else "\n=== SKIPPED: none ===")
-    for s in skipped:
+    print(f"\n=== SKIPPED: {len(skipped)} ===")
+    for s in skipped[:20]:
         print("  ", s)
+    if len(skipped) > 20:
+        print(f"   ... and {len(skipped) - 20} more")
 
     print(f"\n{len(changed)} changed, {len(skipped)} skipped")
     sys.exit(0)

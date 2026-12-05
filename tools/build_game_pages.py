@@ -209,7 +209,7 @@ TEMPLATE = """<!DOCTYPE html>
             <button class="play" id="playGame" data-i18n="play">Play Now</button>
           </div>
         </div>
-        <iframe id="gameFrame" src="about:blank" data-src="/games/{slug}/game.html"
+        <iframe id="gameFrame" src="about:blank" data-src="/games/{slug}/game"
                 title="{title}" allow="autoplay; fullscreen; gamepad; pointer-lock" allowfullscreen></iframe>
         <button class="mobile-fullscreen-exit" id="fsExit" aria-label="Close fullscreen">&#215;</button>
       </section>

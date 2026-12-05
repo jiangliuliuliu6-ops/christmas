@@ -41,6 +41,10 @@ for page in pages:
     # is that other page and it must be noindex.
     is_stub = page.suffix == ".html" and page.parent == ROOT / "games"
 
+    # Cloudflare Pages serves 404.html for any unresolvable path. It is not a
+    # normal page: it has no address of its own and must not be indexed.
+    is_404 = page.name == "404.html"
+
     # ---- JSON-LD ----
     for i, block in enumerate(re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)):
         try:
@@ -53,6 +57,12 @@ for page in pages:
     if is_embed:
         if m:
             errors.append(f"{rel}: embedded game build must not carry a canonical")
+    elif is_404:
+        # The 404 page has no canonical of its own and must stay out of the index.
+        if m:
+            errors.append(f"{rel}: 404 page must not carry a canonical")
+        if not re.search(r'name="robots"[^>]*content="[^"]*noindex', html):
+            errors.append(f"{rel}: 404 page must be noindex")
     elif not m:
         errors.append(f"{rel}: missing canonical")
     else:
@@ -76,7 +86,11 @@ for page in pages:
         if href.startswith("//"):
             continue
         target = ROOT / href.lstrip("/")
-        ok = target.is_file() or (target / "index.html").is_file()
+        ok = (
+            target.is_file()
+            or (target / "index.html").is_file()
+            or target.with_suffix(".html").is_file()
+        )
         if not ok:
             errors.append(f"{rel}: internal link resolves to nothing -> {href}")
 
@@ -86,7 +100,10 @@ for page in pages:
             continue
         path = src.split("?")[0].split("#")[0]
         target = ROOT / path.lstrip("/")
-        if not target.is_file():
+        # Cloudflare Pages serves an extensionless path from the matching .html
+        # file (that is what the .html -> extensionless 308 redirect resolves
+        # to), so both spellings are valid targets.
+        if not target.is_file() and not target.with_suffix(".html").is_file():
             errors.append(f"{rel}: asset missing -> {src}")
 
     # ---- AdSense placeholder leakage ----

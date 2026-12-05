@@ -155,6 +155,45 @@ def main() -> None:
         (out_dir / "index.html").write_text(html, encoding="utf-8")
         print("wrote", out_dir / "index.html")
 
+    # Cloudflare Pages serves 404.html for any path it cannot resolve. Without
+    # it, unknown paths fall back to the homepage with a 200 status, which
+    # search engines read as a soft 404 and a page that exists at two URLs.
+    not_found = HEAD.format(
+        title="Page not found",
+        desc="The page you are looking for is not here. Browse the festive games instead.",
+        slug="404",
+        url=SITE,
+        DOMAIN=DOMAIN,
+        ANALYTICS_API=ANALYTICS_API,
+        ANALYTICS_JS=ANALYTICS_JS,
+        body="""
+  <div class="panel">
+    <h2>That page is not here</h2>
+    <p>The link may be old or mistyped. Here is everything on the site:</p>
+    <ul>
+      <li><a href="/games/christmas-wordle/" style="color:#ffd700">Christmas Wordle</a> &mdash; guess the five-letter holiday word</li>
+      <li><a href="/games/christmas-gift-merge/" style="color:#ffd700">Christmas Gift Merge</a> &mdash; merge presents into a gift tower</li>
+      <li><a href="/games/christmas-match/" style="color:#ffd700">Christmas Match</a> &mdash; a calm festive memory game</li>
+      <li><a href="/games/frost-serpent/" style="color:#ffd700">Frost Serpent</a> &mdash; steer the winter serpent through the snow</li>
+      <li><a href="/tools/christmas-countdown/" style="color:#ffd700">How many days until Christmas</a> &mdash; a live countdown</li>
+    </ul>
+    <p><a href="/">Back to all games</a></p>
+  </div>
+""",
+    )
+    not_found = not_found.replace(
+        '<meta name="robots" content="index, follow">',
+        '<meta name="robots" content="noindex, follow">',
+    )
+    # The 404 page is served for every unresolvable path, so it has no address
+    # of its own and must not advertise one as canonical.
+    not_found = not_found.replace(
+        '<link rel="canonical" href="' + SITE + '/404/">',
+        "",
+    )
+    (ROOT / "404.html").write_text(not_found, encoding="utf-8")
+    print("wrote", ROOT / "404.html")
+
 
 if __name__ == "__main__":
     main()

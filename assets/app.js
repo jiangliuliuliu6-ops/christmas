@@ -128,27 +128,8 @@
     });
   }
 
-  // ---- Adsterra Social Bar (lazy) ------------------------------------
-  // Loaded only after the page settles so a slow ad script can never block
-  // first paint on a slow mobile connection.
-  function loadSocialBar() {
-    if (window.__xmasSocialBar) return;
-    window.__xmasSocialBar = true;
-    var cfg = window.XMAS_AD || {
-      ZONE_ID: '4920ca4b83685d6604ef22d426e3fbd3',
-      BRAND_HOST: 'beavercolourfuldelinquent.com'
-    };
-    var s = document.createElement('script');
-    s.async = true;
-    s.defer = true;
-    s.setAttribute('data-cfasync', 'false');
-    s.src = 'https://' + cfg.BRAND_HOST + '/' + cfg.ZONE_ID + '/invoke.js';
-    document.body.appendChild(s);
-  }
-
-  if ('requestIdleCallback' in window) {
-    requestIdleCallback(loadSocialBar, { timeout: 2500 });
-  } else {
-    setTimeout(loadSocialBar, 1200);
-  }
+  // ---- Adsterra ------------------------------------------------------
+  // The ad script itself is loaded by ad-banner.js, which runs before this
+  // file and is the single place that knows the zone and the brand host.
+  // Loading it from here as well would render the Social Bar twice.
 })();

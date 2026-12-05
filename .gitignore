@@ -4,3 +4,4 @@ __pycache__/
 .wrangler/
 tools/_chk.py
 tools/_wordle_check.js
+tools/_probe_zone2.py

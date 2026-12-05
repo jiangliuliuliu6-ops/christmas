@@ -1,0 +1,54 @@
+# Cloudflare Pages _headers
+# christmasgames.lol — cache rules + framing permissions
+
+/
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cache-Control: public, max-age=300, s-maxage=3600
+
+/favicon.ico
+  Cache-Control: public, max-age=86400, immutable
+
+/logo.png
+  Cache-Control: public, max-age=86400, immutable
+
+/cover.jpg
+  Cache-Control: public, max-age=86400, immutable
+
+/og-image.jpg
+  Cache-Control: public, max-age=86400, immutable
+
+/hero.jpg
+  Cache-Control: public, max-age=86400, immutable
+
+/favicon-16x16.png
+/favicon-32x32.png
+/apple-touch-icon.png
+/safari-pinned-tab.svg
+/site.webmanifest
+  Cache-Control: public, max-age=2592000, immutable
+
+/assets/*
+  Cache-Control: public, max-age=2592000, immutable
+
+/images/*
+  Cache-Control: public, max-age=2592000, immutable
+
+/games/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cache-Control: public, max-age=300, s-maxage=3600
+
+/guides/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cache-Control: public, max-age=300, s-maxage=3600
+
+/tools/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cache-Control: public, max-age=300, s-maxage=3600

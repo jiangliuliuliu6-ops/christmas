@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Christmas Games</title>
+<meta name="description" content="Get in touch with the Christmas Games team. Report a bug, ask a question, or suggest a festive game.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://christmasgames.lol/contact/">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=r1">
+</head>
+<body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="Christmas Games"><span>Christmas Games</span></a>
+  <div class="nav-links"><a href="/">All games</a></div>
+</div></nav>
+
+<div class="wrap narrow">
+  <div class="crumb"><a href="/">Home</a> / Contact</div>
+  <h1 class="page-title">Contact us</h1>
+
+  <div class="panel">
+    <p>Found a bug, or want a festive game we have not built yet? Tell us below. We read every message.</p>
+
+    <form id="contactForm" method="post" action="/api/contact">
+      <div style="display:grid;gap:14px;margin-top:18px">
+        <label style="display:grid;gap:6px;font-size:14px;color:#a9c0b6">
+          Your name
+          <input name="name" required maxlength="80" autocomplete="name"
+                 style="min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#0b161d;color:#f2f7f4;font:inherit">
+        </label>
+        <label style="display:grid;gap:6px;font-size:14px;color:#a9c0b6">
+          Your email
+          <input name="email" type="email" required maxlength="254" autocomplete="email"
+                 style="min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#0b161d;color:#f2f7f4;font:inherit">
+        </label>
+        <label style="display:grid;gap:6px;font-size:14px;color:#a9c0b6">
+          Message
+          <textarea name="comment" required maxlength="5000" rows="6"
+                    style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#0b161d;color:#f2f7f4;font:inherit;resize:vertical"></textarea>
+        </label>
+        <!-- honeypot: real people never fill this in -->
+        <label style="position:absolute;left:-9999px;height:0;overflow:hidden" aria-hidden="true">
+          Website
+          <input name="website" tabindex="-1" autocomplete="off">
+        </label>
+        <button type="submit" class="play"
+                style="align-self:start;min-height:48px;padding:14px 28px;border-radius:999px;border:0;cursor:pointer;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#b3132b,#e22e4a)">
+          Send message
+        </button>
+      </div>
+    </form>
+
+    <p id="formStatus" role="status" style="margin-top:14px;color:#a9c0b6"></p>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <h2>Other ways to reach us</h2>
+    <p>For a privacy request, a takedown request or a copyright concern, use the same form and mark the subject clearly. We respond to everything within a few days.</p>
+  </div>
+</div>
+
+<footer class="footer">
+  <nav>
+    <a href="/">All games</a>
+    <a href="/tools/christmas-countdown/">Christmas countdown</a>
+    <a href="/about/">About</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
+  </nav>
+  <p>&copy; 2026 Christmas Games</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('contactForm');
+  var status = document.getElementById('formStatus');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.textContent = 'Sending…';
+    fetch('/api/contact', { method: 'POST', body: new FormData(form) })
+      .then(function (r) {
+        if (r.ok) {
+          status.textContent = 'Thanks — your message is on its way.';
+          form.reset();
+        } else if (r.status === 400) {
+          status.textContent = 'Please check the form fields and try again.';
+        } else {
+          status.textContent = 'Something went wrong. Please try again later.';
+        }
+      })
+      .catch(function () { status.textContent = 'Network error. Please try again.'; });
+  });
+})();
+</script>
+<!-- Privacy-friendly analytics (self-hosted) -->
+<script defer data-domain="christmasgames.lol" data-api="https://analytics.over-dose.org/api/send" src="https://analytics.over-dose.org/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas Match — Festive Memory Card Game</title>
+<meta name="description" content="Flip the festive cards and match every Christmas pair. A free memory matching game you can play in your browser, no download.">
+<meta name="theme-color" content="#0e1a22">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:#0e1a22; color:#f2f7f4; min-height:100vh;
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    display:flex; flex-direction:column; align-items:center;
+    padding:12px 12px 26px; user-select:none;
+  }
+  .hud { width:100%; max-width:440px; display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  .stat { background:#12212b; border:1px solid rgba(255,255,255,.11); border-radius:10px; padding:6px 13px; }
+  .stat .lbl { font-size:10px; letter-spacing:1.4px; text-transform:uppercase; color:#a9c0b6; }
+  .stat .val { font-size:19px; font-weight:800; color:#ffd700; }
+  .btn {
+    min-height:40px; padding:0 16px; border:1px solid rgba(255,255,255,.14);
+    background:#1a2f3c; color:#f2f7f4; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer;
+  }
+  .board {
+    width:100%; max-width:440px; display:grid;
+    grid-template-columns:repeat(4,1fr); gap:8px;
+  }
+  .card {
+    position:relative; aspect-ratio:3/4; border-radius:11px; cursor:pointer;
+    background:linear-gradient(145deg,#1e4d2b,#143820);
+    border:1px solid rgba(255,255,255,.12);
+    display:flex; align-items:center; justify-content:center;
+    font-size:clamp(24px,7vw,36px);
+    transition:transform .18s, background .18s, border-color .18s;
+    transform-style:preserve-3d;
+  }
+  .card .face { opacity:0; transition:opacity .18s; }
+  .card.flipped { background:#1a2f3c; border-color:#ffd700; }
+  .card.flipped .face { opacity:1; }
+  .card.matched { background:#1e6b3a; border-color:#3f8fb5; opacity:.82; }
+  .card:active { transform:scale(.96); }
+  .msg { margin-top:12px; font-size:14px; color:#a9c0b6; min-height:22px; text-align:center; }
+  .tip { margin-top:8px; font-size:12px; color:#8fa5bb; text-align:center; max-width:440px; line-height:1.6; }
+  .tip b { color:#c9d8cf; }
+</style>
+</head>
+<body>
+
+<div class="hud">
+  <div class="stat"><div class="lbl">Moves</div><div class="val" id="moves">0</div></div>
+  <div class="stat"><div class="lbl">Pairs</div><div class="val" id="pairs">0/8</div></div>
+  <button class="btn" id="reset">New game</button>
+</div>
+
+<div class="board" id="board"></div>
+
+<div class="msg" id="msg">Find all eight matching Christmas pairs</div>
+
+<div class="tip">Tap two cards to flip them. Match the pairs and clear the board in as few moves as you can.</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var PAIRS = [
+    { icon: '🎁', name: 'Gift' },
+    { icon: '🎄', name: 'Tree' },
+    { icon: '⛄', name: 'Snowman' },
+    { icon: '🔔', name: 'Bell' },
+    { icon: '🕯️', name: 'Candle' },
+    { icon: '🧦', name: 'Stocking' },
+    { icon: '🦌', name: 'Reindeer' },
+    { icon: '🤶', name: 'Santa' }
+  ];
+
+  var boardEl = document.getElementById('board');
+  var cards = [], flipped = [], matched = 0, moves = 0, lock = false;
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function build() {
+    var deck = [];
+    PAIRS.forEach(function (p) { deck.push(p); deck.push(p); });
+    shuffle(deck);
+
+    boardEl.innerHTML = '';
+    cards = [];
+    deck.forEach(function (item, i) {
+      var el = document.createElement('div');
+      el.className = 'card';
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', 'Hidden card ' + (i + 1));
+      el.innerHTML = '<span class="face">' + item.icon + '</span>';
+      (function (idx) {
+        el.addEventListener('click', function () { flip(idx); });
+      })(i);
+      boardEl.appendChild(el);
+      cards.push({ el: el, item: item, done: false });
+    });
+    flipped = [];
+    matched = 0;
+    moves = 0;
+    lock = false;
+    update();
+    document.getElementById('msg').textContent = 'Find all eight matching Christmas pairs';
+  }
+
+  function update() {
+    document.getElementById('moves').textContent = moves;
+    document.getElementById('pairs').textContent = matched + '/' + PAIRS.length;
+  }
+
+  function flip(i) {
+    if (lock) return;
+    var c = cards[i];
+    if (!c || c.done || c.el.classList.contains('flipped')) return;
+
+    c.el.classList.add('flipped');
+    c.el.setAttribute('aria-label', c.item.name);
+    flipped.push(i);
+
+    if (flipped.length < 2) return;
+
+    moves++;
+    update();
+    lock = true;
+
+    var a = cards[flipped[0]], b = cards[flipped[1]];
+    if (a.item.name === b.item.name) {
+      a.done = true; b.done = true;
+      a.el.classList.add('matched');
+      b.el.classList.add('matched');
+      matched++;
+      flipped = [];
+      lock = false;
+      update();
+      if (matched === PAIRS.length) {
+        document.getElementById('msg').textContent = '🎉 Cleared in ' + moves + ' moves!';
+      }
+    } else {
+      setTimeout(function () {
+        a.el.classList.remove('flipped');
+        b.el.classList.remove('flipped');
+        a.el.setAttribute('aria-label', 'Hidden card');
+        b.el.setAttribute('aria-label', 'Hidden card');
+        flipped = [];
+        lock = false;
+      }, 780);
+    }
+  }
+
+  document.getElementById('reset').addEventListener('click', build);
+
+  build();
+})();
+</script>
+</body>
+</html>

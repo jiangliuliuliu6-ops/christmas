@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Frost Serpent — Winter Snake Game</title>
+<meta name="description" content="Guide the frost serpent through the snow, collecting ornaments and growing longer. A free Christmas snake game you can play in your browser, no download.">
+<meta name="theme-color" content="#0e1a22">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:#0e1a22; color:#f2f7f4; min-height:100vh;
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    display:flex; flex-direction:column; align-items:center;
+    padding:12px 12px 24px; user-select:none; touch-action:none;
+  }
+  .hud { width:100%; max-width:480px; display:flex; align-items:center; justify-content:space-between; margin-bottom:9px; }
+  .stat { background:#12212b; border:1px solid rgba(255,255,255,.11); border-radius:10px; padding:6px 13px; }
+  .stat .lbl { font-size:10px; letter-spacing:1.4px; text-transform:uppercase; color:#a9c0b6; }
+  .stat .val { font-size:19px; font-weight:800; color:#ffd700; }
+  .btn {
+    min-height:40px; padding:0 16px; border:1px solid rgba(255,255,255,.14);
+    background:#1a2f3c; color:#f2f7f4; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer;
+  }
+  #stage { position:relative; width:100%; max-width:480px; }
+  canvas {
+    width:100%; display:block; aspect-ratio:1; background:#0b161d;
+    border:1px solid rgba(255,255,255,.11); border-radius:14px;
+  }
+  #overlay {
+    position:absolute; inset:0; background:rgba(8,14,20,.88);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px;
+    text-align:center; padding:20px; border-radius:14px;
+  }
+  #overlay.hidden { display:none; }
+  #overlay h2 { font-size:25px; color:#ffd700; }
+  #overlay p { color:#a9c0b6; font-size:14px; max-width:270px; }
+  #overlay .btn { background:linear-gradient(135deg,#b3132b,#e22e4a); border:none; font-size:15px; padding:12px 26px; }
+  .dpad { display:grid; grid-template-columns:repeat(3,58px); grid-template-rows:repeat(2,50px); gap:7px; margin-top:12px; justify-content:center; }
+  .dpad button { border:1px solid rgba(255,255,255,.16); background:#1a2f3c; color:#f2f7f4; border-radius:11px; font-size:20px; cursor:pointer; }
+  .dpad button:active { background:#28693b; }
+  .tip { margin-top:11px; font-size:12px; color:#8fa5bb; text-align:center; line-height:1.6; max-width:480px; }
+  .tip b { color:#c9d8cf; }
+</style>
+</head>
+<body>
+
+<div class="hud">
+  <div class="stat"><div class="lbl">Score</div><div class="val" id="score">0</div></div>
+  <div class="stat"><div class="lbl">Best</div><div class="val" id="best">0</div></div>
+  <button class="btn" id="reset">New game</button>
+</div>
+
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="overlay">
+    <h2>❄️ Frost Serpent</h2>
+    <p>Steer the serpent through the snow and collect ornaments. Every ornament makes you longer — do not bite yourself.</p>
+    <button class="btn" id="startBtn">Start</button>
+  </div>
+</div>
+
+<div class="dpad">
+  <span></span><button data-dir="up">▲</button><span></span>
+  <button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button>
+</div>
+
+<div class="tip">
+  <b>Arrow keys</b> or <b>WASD</b> on desktop · swipe on mobile · <b>P</b> to pause
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var cv = document.getElementById('cv');
+  var ctx = cv.getContext('2d');
+  var GRID = 18;
+  var CELL = 24;
+
+  var snake, dir, nextDir, food, score, best, running, paused, dead, loop, tickMs;
+  var flakes = [];
+
+  var KEY = 'xmas.frostserpent';
+  var ORNAMENTS = ['🔴', '🟡', '🔵', '🟣', '🟠'];
+
+  try { best = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) { best = 0; }
+  document.getElementById('best').textContent = best;
+
+  function setupCanvas() {
+    var size = GRID * CELL;
+    cv.width = size; cv.height = size;
+  }
+
+  function reset() {
+    snake = [{ x: 8, y: 9 }, { x: 7, y: 9 }, { x: 6, y: 9 }];
+    dir = { x: 1, y: 0 };
+    nextDir = { x: 1, y: 0 };
+    score = 0;
+    dead = false; paused = false; running = false;
+    tickMs = 135;
+    placeFood();
+    document.getElementById('score').textContent = '0';
+    flakes = [];
+    for (var i = 0; i < 46; i++) {
+      flakes.push({ x: Math.random() * GRID, y: Math.random() * GRID, s: Math.random() < 0.5 ? 1 : 2 });
+    }
+    draw();
+  }
+
+  function placeFood() {
+    var free = [];
+    for (var y = 0; y < GRID; y++) {
+      for (var x = 0; x < GRID; x++) {
+        var onSnake = snake.some(function (s) { return s.x === x && s.y === y; });
+        if (!onSnake && !(food && food.x === x && food.y === y)) free.push({ x: x, y: y });
+      }
+    }
+    food = free.length ? free[Math.floor(Math.random() * free.length)] : null;
+    food.emoji = ORNAMENTS[Math.floor(Math.random() * ORNAMENTS.length)];
+  }
+
+  function step() {
+    dir = nextDir;
+    var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+
+    if (head.x < 0 || head.y < 0 || head.x >= GRID || head.y >= GRID) { die(); return; }
+    for (var i = 0; i < snake.length; i++) {
+      if (snake[i].x === head.x && snake[i].y === head.y) { die(); return; }
+    }
+
+    snake.unshift(head);
+
+    if (food && head.x === food.x && head.y === food.y) {
+      score += 10;
+      document.getElementById('score').textContent = score;
+      if (score > best) {
+        best = score;
+        try { localStorage.setItem(KEY, String(best)); } catch (e) { /* ignore */ }
+        document.getElementById('best').textContent = best;
+      }
+      tickMs = Math.max(78, tickMs - 3);
+      placeFood();
+    } else {
+      snake.pop();
+    }
+    draw();
+  }
+
+  function die() {
+    dead = true; running = false;
+    showOverlay('Frostbite!', 'You scored ' + score + '. The serpent will try again — how far can you get?', 'Play again');
+  }
+
+  function showOverlay(title, msg, btn) {
+    var ov = document.getElementById('overlay');
+    ov.classList.remove('hidden');
+    ov.querySelector('h2').textContent = title;
+    ov.querySelector('p').textContent = msg;
+    ov.querySelector('#startBtn').textContent = btn;
+  }
+
+  function draw() {
+    var size = GRID * CELL;
+    ctx.clearRect(0, 0, size, size);
+
+    // snow
+    ctx.fillStyle = 'rgba(255,255,255,.5)';
+    flakes.forEach(function (f) {
+      ctx.fillRect(f.x * CELL + 4, f.y * CELL + 4, f.s, f.s);
+    });
+
+    // grid
+    ctx.strokeStyle = 'rgba(255,255,255,.045)';
+    ctx.lineWidth = 1;
+    for (var i = 1; i < GRID; i++) {
+      ctx.beginPath(); ctx.moveTo(i * CELL, 0); ctx.lineTo(i * CELL, size); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i * CELL); ctx.lineTo(size, i * CELL); ctx.stroke();
+    }
+
+    // food
+    if (food) {
+      ctx.font = '19px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(food.emoji, food.x * CELL + CELL / 2, food.y * CELL + CELL / 2 + 1);
+    }
+
+    // snake
+    for (var i = snake.length - 1; i >= 0; i--) {
+      var s = snake[i];
+      var t = i === 0 ? 1 : 0.72;
+      ctx.fillStyle = i === 0 ? '#3f8fb5' : '#28693b';
+      var r = i === 0 ? 6 : 5;
+      roundRect(s.x * CELL + 2, s.y * CELL + 2, CELL - 4, CELL - 4, r);
+      ctx.fill();
+      if (i === 0) {
+        ctx.fillStyle = '#ffd700';
+        var ex = s.x * CELL + (dir.x > 0 ? CELL - 8 : dir.x < 0 ? 8 : CELL / 2 - 4);
+        var ey = s.y * CELL + (dir.y > 0 ? CELL - 8 : dir.y < 0 ? 8 : CELL / 2 - 4);
+        ctx.fillRect(ex, ey, 4, 4);
+      }
+    }
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function setDir(x, y) {
+    if (!running) return;
+    if (dir.x === -x && dir.y === -y) return;
+    nextDir = { x: x, y: y };
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key.toLowerCase();
+    if (k === 'arrowup' || k === 'w') { e.preventDefault(); setDir(0, -1); }
+    else if (k === 'arrowdown' || k === 's') { e.preventDefault(); setDir(0, 1); }
+    else if (k === 'arrowleft' || k === 'a') { e.preventDefault(); setDir(-1, 0); }
+    else if (k === 'arrowright' || k === 'd') { e.preventDefault(); setDir(1, 0); }
+    else if (k === 'p') { togglePause(); }
+  });
+
+  document.querySelectorAll('.dpad button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = b.getAttribute('data-dir');
+      if (d === 'up') setDir(0, -1);
+      else if (d === 'down') setDir(0, 1);
+      else if (d === 'left') setDir(-1, 0);
+      else setDir(1, 0);
+    });
+  });
+
+  // swipe
+  var sx = 0, sy = 0, swiping = false;
+  cv.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) return;
+    swiping = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  cv.addEventListener('touchend', function (e) {
+    if (!swiping) return;
+    swiping = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) < 20 && Math.abs(dy) < 20) return;
+    if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 1 : -1, 0);
+    else setDir(0, dy > 0 ? 1 : -1);
+  }, { passive: true });
+
+  function togglePause() {
+    if (dead || !running) return;
+    paused = !paused;
+    if (paused) showOverlay('Paused', 'Take a breath. The snow will wait.', 'Resume');
+    else document.getElementById('overlay').classList.add('hidden');
+  }
+
+  function start() {
+    if (dead) { reset(); }
+    document.getElementById('overlay').classList.add('hidden');
+    running = true; paused = false;
+    if (loop) clearInterval(loop);
+    loop = setInterval(function () { if (running && !paused) step(); }, tickMs);
+  }
+
+  document.getElementById('startBtn').addEventListener('click', start);
+  document.getElementById('reset').addEventListener('click', function () {
+    reset();
+    document.getElementById('overlay').classList.add('hidden');
+  });
+
+  setupCanvas();
+  reset();
+})();
+</script>
+</body>
+</html>

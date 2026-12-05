@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Many Days Until Christmas — Live Countdown</title>
+<meta name="description" content="See exactly how many days, hours, minutes and seconds are left until Christmas Day, December 25. Live countdown in your own time zone, free and no download.">
+<meta name="theme-color" content="#0e1a22">
+<link rel="canonical" href="https://christmasgames.lol/tools/christmas-countdown/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "How Many Days Until Christmas",
+  "url": "https://christmasgames.lol/tools/christmas-countdown/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "A live countdown showing the days, hours, minutes and seconds remaining until Christmas Day, December 25, in the visitor's own time zone.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many days until Christmas?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The countdown above shows the exact number of days, hours, minutes and seconds left until Christmas Day, December 25, counted in your device's local time zone. It updates every second and rolls over to the following year once Christmas has passed." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many sleeps until Christmas?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The number of sleeps is the number of nights before Christmas morning, which is the number of calendar days left. On Christmas Eve there is one sleep left, and on Christmas Day there are none." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many weeks until Christmas?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Divide the days remaining by seven. The page also lists weekends and working days left, which is what most people actually need for gift planning and delivery cut-offs." }
+    },
+    {
+      "@type": "Question",
+      "name": "When does Advent start?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Advent begins on the fourth Sunday before Christmas, which falls between November 27 and December 3 depending on the year." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which day of the week is Christmas?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The weekday changes every year. The table on this page lists the weekday for Christmas Day across the coming years so you can plan trips and days off." }
+    }
+  ]
+}
+</script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:#0e1a22; color:#f2f7f4; min-height:100vh;
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    padding:26px 16px 44px;
+  }
+  .wrap { max-width:720px; margin:auto; }
+  h1 { font-size:clamp(24px,5.4vw,38px); line-height:1.15; margin:0 0 10px; }
+  .lead { color:#a9c0b6; font-size:16px; margin:0 0 24px; }
+  .panel { background:#12212b; border:1px solid rgba(255,255,255,.11); border-radius:17px; padding:24px; margin-bottom:18px; }
+  .clock { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:6px 0 18px; }
+  .unit { flex:1 1 110px; text-align:center; background:#0b161d; border:1px solid rgba(255,255,255,.09); border-radius:13px; padding:16px 8px; }
+  .unit .n { font-size:clamp(30px,8vw,46px); font-weight:800; color:#ffd700; line-height:1; }
+  .unit .l { font-size:11px; letter-spacing:1.6px; text-transform:uppercase; color:#a9c0b6; margin-top:7px; }
+  .big { text-align:center; font-size:clamp(20px,5vw,28px); font-weight:800; margin:14px 0 4px; }
+  .big span { color:#ffd700; }
+  .date { text-align:center; color:#a9c0b6; font-size:14px; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:14.5px; }
+  th, td { text-align:left; padding:9px 8px; border-bottom:1px solid rgba(255,255,255,.08); }
+  th { color:#a9c0b6; font-weight:600; font-size:12px; letter-spacing:1.2px; text-transform:uppercase; }
+  td.v { color:#ffd700; font-weight:700; }
+  h2 { font-size:19px; margin:0 0 8px; }
+  p { color:#a9c0b6; margin:0 0 12px; line-height:1.65; }
+  p strong { color:#f2f7f4; }
+  ul { color:#a9c0b6; padding-left:20px; margin:0 0 12px; line-height:1.7; }
+  details { background:#12212b; border:1px solid rgba(255,255,255,.11); border-radius:13px; padding:13px 16px; margin-bottom:9px; }
+  summary { cursor:pointer; font-weight:700; }
+  details p { margin:10px 0 0; font-size:14.5px; }
+  .nav { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:20px; font-size:14px; }
+  .nav a { color:#ffd700; }
+  .ad { margin:22px 0; text-align:center; }
+  .ad .lbl { display:inline-block; margin-bottom:6px; padding:2px 9px; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:#a9c0b6; border:1px solid rgba(255,255,255,.11); border-radius:999px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="nav">
+    <a href="/">← All Christmas games</a>
+    <a href="/games/christmas-wordle/">Christmas Wordle</a>
+    <a href="/games/christmas-gift-merge/">Gift Merge</a>
+    <a href="/games/christmas-match/">Christmas Match</a>
+    <a href="/games/frost-serpent/">Frost Serpent</a>
+  </nav>
+
+  <h1>How many days until Christmas?</h1>
+  <p class="lead">A live countdown to Christmas Day, December 25, counted in your own time zone. It ticks every second and rolls over to next year once the holiday has passed.</p>
+
+  <div class="panel">
+    <div class="clock">
+      <div class="unit"><div class="n" id="d">--</div><div class="l">Days</div></div>
+      <div class="unit"><div class="n" id="h">--</div><div class="l">Hours</div></div>
+      <div class="unit"><div class="n" id="m">--</div><div class="l">Minutes</div></div>
+      <div class="unit"><div class="n" id="s">--</div><div class="l">Seconds</div></div>
+    </div>
+    <div class="big" id="big">There are <span id="days">--</span> days until Christmas Day</div>
+    <div class="date" id="date">Christmas Day is on Friday, December 25, 2026</div>
+  </div>
+
+  <div class="panel">
+    <h2>How many sleeps until Christmas?</h2>
+    <p>The number of <strong>sleeps</strong> is the number of nights before Christmas morning — the way children count it. On Christmas Eve there is one sleep left, and on Christmas Day there are none.</p>
+    <h2>How many weeks until Christmas?</h2>
+    <p>Divide the days left by seven. The table below also lists <strong>weekends</strong> and <strong>working days</strong> remaining, which is what most people actually need when planning deliveries and time off.</p>
+    <table>
+      <thead><tr><th>Measure</th><th>Remaining</th></tr></thead>
+      <tbody>
+        <tr><td>Days</td><td class="v" id="r-days">--</td></tr>
+        <tr><td>Sleeps (nights)</td><td class="v" id="r-sleeps">--</td></tr>
+        <tr><td>Weeks</td><td class="v" id="r-weeks">--</td></tr>
+        <tr><td>Weekends</td><td class="v" id="r-weekends">--</td></tr>
+        <tr><td>Working days (Mon–Fri)</td><td class="v" id="r-work">--</td></tr>
+        <tr><td>Hours</td><td class="v" id="r-hours">--</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Which day of the week is Christmas?</h2>
+    <p>The weekday shifts every year. Here is the coming few so you can plan around it.</p>
+    <table>
+      <thead><tr><th>Year</th><th>Christmas Day</th></tr></thead>
+      <tbody id="weekdays"></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Frequently asked questions</h2>
+    <details><summary>How many days until Christmas?</summary><p>The countdown above is the exact answer, counted from your device's clock and time zone. It refreshes every second, so the seconds digit is always live rather than a value frozen when the page loaded.</p></details>
+    <details><summary>What happens after Christmas Day?</summary><p>Once December 25 has passed, the countdown automatically moves to December 25 of the following year. It never shows a negative number and never needs resetting.</p></details>
+    <details><summary>When does Advent start?</summary><p>Advent begins on the fourth Sunday before Christmas, so it falls somewhere between November 27 and December 3. The Christmas season traditionally runs from the start of Advent until Epiphany on January 6.</p></details>
+    <details><summary>When is the last day to order Christmas gifts?</summary><p>Carriers publish their own cut-off dates, usually one to two weeks before December 25 and earlier for international parcels. In the US, standard ground shipping typically needs to be ordered by around December 18–20.</p></details>
+    <details><summary>Does this countdown use my time zone?</summary><p>Yes. It reads your device's clock and time zone, so both "now" and Christmas Day are interpreted locally. Someone in another country sees their own local countdown, which is why the number can differ slightly between friends.</p></details>
+  </div>
+
+  <div class="ad">
+    <div class="lbl">Sponsored</div>
+    <div data-ad-container></div>
+  </div>
+
+  <div class="panel">
+    <h2>Keep the fun going</h2>
+    <p>Waiting for Christmas? Play a free festive game while you wait.</p>
+    <ul>
+      <li><a href="/games/christmas-wordle/" style="color:#ffd700">Christmas Wordle</a> — guess the five-letter holiday word</li>
+      <li><a href="/games/christmas-gift-merge/" style="color:#ffd700">Christmas Gift Merge</a> — merge presents up the tree</li>
+      <li><a href="/games/christmas-match/" style="color:#ffd700">Christmas Match</a> — a festive memory card game</li>
+      <li><a href="/games/frost-serpent/" style="color:#ffd700">Frost Serpent</a> — a winter snake game</li>
+    </ul>
+  </div>
+
+</div>
+
+<script src="/assets/ad-config.js"></script>
+<script src="/assets/ad-banner.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function targetDate(now) {
+    var y = now.getFullYear();
+    var xmas = new Date(y, 11, 25, 0, 0, 0, 0);
+    if (now.getTime() > xmas.getTime()) xmas = new Date(y + 1, 11, 25, 0, 0, 0, 0);
+    return xmas;
+  }
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  var el = {
+    d: document.getElementById('d'), h: document.getElementById('h'),
+    m: document.getElementById('m'), s: document.getElementById('s'),
+    days: document.getElementById('days'), big: document.getElementById('big'),
+    date: document.getElementById('date')
+  };
+
+  function tick() {
+    var now = new Date();
+    var xmas = targetDate(now);
+    var diff = xmas.getTime() - now.getTime();
+    if (diff < 0) diff = 0;
+
+    var secs = Math.floor(diff / 1000);
+    var days = Math.floor(secs / 86400);
+    var hours = Math.floor((secs % 86400) / 3600);
+    var mins = Math.floor((secs % 3600) / 60);
+    var s = secs % 60;
+
+    el.d.textContent = days;
+    el.h.textContent = pad(hours);
+    el.m.textContent = pad(mins);
+    el.s.textContent = pad(s);
+    el.days.textContent = days;
+
+    var isToday = now.getMonth() === 11 && now.getDate() === 25;
+    if (isToday) {
+      el.big.innerHTML = '🎄 <span>Merry Christmas!</span>';
+    } else {
+      el.big.innerHTML = 'There are <span>' + days + '</span> days until Christmas Day';
+    }
+
+    var daysLeft = days;
+    el.date.textContent = 'Christmas Day is on ' + xmas.toLocaleDateString(undefined, {
+      weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+    });
+
+    // Rows
+    document.getElementById('r-days').textContent = daysLeft + ' days';
+    document.getElementById('r-sleeps').textContent = daysLeft + ' nights';
+    var w = Math.floor(daysLeft / 7);
+    var wd = daysLeft % 7;
+    document.getElementById('r-weeks').textContent = wd === 0 ? w + ' weeks' : w + ' weeks, ' + wd + ' days';
+
+    // count weekends and working days from today up to (not including) Dec 25
+    var weekends = 0, work = 0;
+    var cur = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var end = new Date(xmas.getFullYear(), xmas.getMonth(), xmas.getDate());
+    var guard = 0;
+    while (cur < end && guard++ < 400) {
+      var dow = cur.getDay();
+      if (dow === 0 || dow === 6) weekends++; else work++;
+      cur.setDate(cur.getDate() + 1);
+    }
+    document.getElementById('r-weekends').textContent = weekends + ' weekend' + (weekends === 1 ? '' : 's');
+    document.getElementById('r-work').textContent = work + ' working days';
+    document.getElementById('r-hours').textContent = hours + ' hours';
+
+    setTimeout(tick, 1000);
+  }
+
+  // weekday table
+  var wb = document.getElementById('weekdays');
+  var y = new Date().getFullYear();
+  for (var i = 0; i < 6; i++) {
+    var d = new Date(y + i, 11, 25);
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + (y + i) + '</td><td class="v">' + d.toLocaleDateString(undefined, {
+      weekday: 'long', month: 'long', day: 'numeric'
+    }) + '</td>';
+    wb.appendChild(tr);
+  }
+
+  tick();
+})();
+</script>
+<!-- Privacy-friendly analytics (self-hosted) -->
+<script defer data-domain="christmasgames.lol" data-api="https://analytics.over-dose.org/api/send" src="https://analytics.over-dose.org/js/app.js"></script>
+</body>
+</html>

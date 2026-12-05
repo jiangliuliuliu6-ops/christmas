@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <url>
+    <loc>https://christmasgames.lol/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/"/>
+  </url>
+
+  <url>
+    <loc>https://christmasgames.lol/games/christmas-wordle/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://christmasgames.lol/assets/related-1.webp</image:loc>
+      <image:title>Christmas Wordle</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/games/christmas-wordle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/games/christmas-wordle/"/>
+  </url>
+
+  <url>
+    <loc>https://christmasgames.lol/games/christmas-gift-merge/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://christmasgames.lol/assets/related-2.webp</image:loc>
+      <image:title>Christmas Gift Merge</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/games/christmas-gift-merge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/games/christmas-gift-merge/"/>
+  </url>
+
+  <url>
+    <loc>https://christmasgames.lol/games/christmas-match/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://christmasgames.lol/assets/related-3.webp</image:loc>
+      <image:title>Christmas Match</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/games/christmas-match/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/games/christmas-match/"/>
+  </url>
+
+  <url>
+    <loc>https://christmasgames.lol/games/frost-serpent/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://christmasgames.lol/assets/related-4.webp</image:loc>
+      <image:title>Frost Serpent</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/games/frost-serpent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/games/frost-serpent/"/>
+  </url>
+
+  <url>
+    <loc>https://christmasgames.lol/tools/christmas-countdown/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/tools/christmas-countdown/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/tools/christmas-countdown/"/>
+  </url>
+
+  <url>
+    <loc>https://christmasgames.lol/about/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/about/"/>
+  </url>
+
+  <url>
+    <loc>https://christmasgames.lol/contact/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/contact/"/>
+  </url>
+
+  <url>
+    <loc>https://christmasgames.lol/privacy/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/privacy/"/>
+  </url>
+
+  <url>
+    <loc>https://christmasgames.lol/terms/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/terms/"/>
+  </url>
+
+</urlset>

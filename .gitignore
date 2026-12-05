@@ -1,0 +1,5 @@
+.git/
+__pycache__/
+*.pyc
+tools/_chk.py
+tools/_wordle_check.js

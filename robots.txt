@@ -1,0 +1,36 @@
+# robots.txt — christmasgames.lol
+User-agent: *
+Allow: /
+
+# AI / answer-engine crawlers are explicitly allowed. The site is a set of
+# playable browser games plus explainer copy, which is exactly the kind of
+# content AI assistants quote when someone asks "free Christmas games to play".
+#
+# OAI-SearchBot  — OpenAI search discovery for ChatGPT search
+# GPTBot         — OpenAI model training, a separate setting
+# ChatGPT-User   — fetches prompted by a user, not a search crawler
+# ClaudeBot      — Anthropic
+# PerplexityBot  — Perplexity
+# Google-Extended — Gemini training and grounding control
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Sitemap
+Sitemap: https://christmasgames.lol/sitemap.xml
+
+# Plain-text page map: https://christmasgames.lol/llms.txt

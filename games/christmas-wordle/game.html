@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas Wordle — Festive Daily Word Puzzle</title>
+<meta name="description" content="Guess the five-letter Christmas word in six tries. A festive daily word puzzle you can play free in your browser, no download.">
+<meta name="theme-color" content="#0e1a22">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:#0e1a22; color:#f2f7f4; min-height:100vh;
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    display:flex; flex-direction:column; align-items:center;
+    padding:16px 12px 32px; user-select:none;
+  }
+  header { text-align:center; margin-bottom:14px; }
+  header h1 { font-size:clamp(20px,5vw,30px); color:#ffd700; letter-spacing:.5px; }
+  header p { font-size:12px; color:#a9c0b6; margin-top:3px; }
+
+  .board { display:grid; grid-template-rows:repeat(6,54px); gap:5px; margin-bottom:16px; }
+  .row { display:grid; grid-template-columns:repeat(5,54px); gap:5px; }
+  .cell {
+    border:2px solid #2b4553; border-radius:6px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:28px; font-weight:800; text-transform:uppercase;
+    transition:transform .1s, background .3s, border-color .3s;
+  }
+  .cell.filled { border-color:#5b7d8c; }
+  .cell.wrong { background:#3a4a52; border-color:#3a4a52; }
+  .cell.close { background:#8a6d1f; border-color:#8a6d1f; }
+  .cell.correct { background:#1e6b3a; border-color:#1e6b3a; }
+  .cell.pop { transform:scale(1.14); }
+
+  .keyboard { display:grid; gap:5px; width:100%; max-width:520px; }
+  .krow { display:flex; gap:4px; justify-content:center; }
+  .key {
+    flex:1; min-width:0; height:52px; border:none; border-radius:5px;
+    background:#2b4553; color:#f2f7f4; font-weight:700; font-size:14px;
+    cursor:pointer; text-transform:uppercase; touch-action:manipulation;
+  }
+  .key.wide { flex:1.6; font-size:11px; }
+  .key.correct { background:#1e6b3a; }
+  .key.close { background:#8a6d1f; }
+  .key.wrong { background:#3a4a52; color:#7d8f96; }
+
+  .status { margin-top:14px; font-size:14px; color:#a9c0b6; min-height:22px; text-align:center; }
+  .bar { display:flex; gap:5px; margin-top:12px; }
+  .bar div { flex:1; height:4px; border-radius:2px; background:#24363f; }
+  .bar div.on { background:#ffd700; }
+  .btn {
+    margin-top:14px; padding:11px 22px; border:none; border-radius:999px;
+    background:linear-gradient(135deg,#b3132b,#e22e4a); color:#fff;
+    font-weight:800; font-size:14px; cursor:pointer;
+  }
+  .help { margin-top:16px; max-width:520px; font-size:12px; color:#8fa5bb; text-align:center; line-height:1.6; }
+  .help b { color:#c9d8cf; }
+  @media (max-width:520px){
+    .board { grid-template-rows:repeat(6,48px); }
+    .row { grid-template-columns:repeat(5,48px); gap:4px; }
+    .cell { font-size:24px; }
+    .key { height:46px; font-size:12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎄 Christmas Wordle</h1>
+  <p>Guess the five-letter holiday word in six tries</p>
+</header>
+
+<div class="board" id="board"></div>
+
+<div class="status" id="status">Type a word and press Enter</div>
+
+<div class="bar" id="bar"></div>
+
+<div class="keyboard" id="keyboard"></div>
+
+<button class="btn" id="newBtn">New Game</button>
+
+<div class="help">
+  <b>Green</b> = right letter, right spot · <b>Gold</b> = right letter, wrong spot · <b>Grey</b> = not in the word.<br>
+  Words are drawn from a festive list. Missed a day? Play any unlocked day below.
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // One festive word per day, keyed by the calendar date so every player on
+  // the same date gets the same puzzle.
+  var DAYS = [
+    { d: 'Dec 1',  w: 'CAROL', c: 'A singer of Christmas hymns' },
+    { d: 'Dec 2',  w: 'MERRY', c: 'Full of cheer' },
+    { d: 'Dec 3',  w: 'FROST', c: 'Ice on the window' },
+    { d: 'Dec 4',  w: 'COCOA', c: 'Warm and sweet' },
+    { d: 'Dec 5',  w: 'ELVES', c: "Santa's workers" },
+    { d: 'Dec 6',  w: 'BELL',  c: 'It rings for the sleigh' },
+    { d: 'Dec 7',  w: 'CANDY', c: 'Sweet treat' },
+    { d: 'Dec 8',  w: 'SLEDS', c: 'What you ride down the hill' },
+    { d: 'Dec 9',  w: 'HOLLY', c: 'Prickly green plant' },
+    { d: 'Dec 10', w: 'ANGEL', c: 'Has a halo' },
+    { d: 'Dec 11', w: 'REIN',  c: 'Pulls the sleigh' },
+    { d: 'Dec 12', w: 'TOY',   c: 'A present for a child' },
+    { d: 'Dec 13', w: 'SNOOP', c: 'What you do on Boxing Day morning' },
+    { d: 'Dec 14', w: 'GLACE', c: 'French for ice' },
+    { d: 'Dec 15', w: 'YULES', c: 'The festive season' },
+    { d: 'Dec 16', w: 'JOLLY', c: 'Full of laughter' },
+    { d: 'Dec 17', w: 'ICIER', c: 'Colder than cold' },
+    { d: 'Dec 18', w: 'CARVE', c: 'Cut the turkey' },
+    { d: 'Dec 19', w: 'GLOW',  c: 'What the candles do' },
+    { d: 'Dec 20', w: 'DECKS', c: 'Where the cards are kept' },
+    { d: 'Dec 21', w: 'EMBER', c: 'The glow of a dying fire' },
+    { d: 'Dec 22', w: 'BLITZ', c: 'Santa is coming' },
+    { d: 'Dec 23', w: 'PUCK',  c: 'A mischievous fairy' },
+    { d: 'Dec 24', w: 'NOEL',  c: 'French for Christmas' },
+    { d: 'Dec 25', w: 'NORTH', c: 'Where the sleigh goes' },
+    { d: 'Dec 26', w: 'EXTRA', c: 'What Boxing Day adds' },
+    { d: 'Dec 27', w: 'WRAP',  c: 'What you do with a present' },
+    { d: 'Dec 28', w: 'TINSEL', c: 'Shiny decoration' },
+    { d: 'Dec 29', w: 'SCROOGE', c: 'A famous Ebenezer' },
+    { d: 'Dec 30', w: 'WINTER', c: 'The cold season' },
+    { d: 'Dec 31', w: 'JOLLY', c: 'Full of laughter' },
+    { d: 'Jan 1',  w: 'SNOWY', c: 'Covered in white' }
+  ];
+
+  // Extra valid guesses so players are not forced into the answer list.
+  var EXTRA = ('ABOUT ABOVE ACORN ADVENT AFTER AGENT AGREE AHEAD ALIEN ALIGN ALLEY ALLOW ALONE ALONG ALTER AMBER AMONG AMOUNT ANIMAL ANNUAL ANSWER APART APPLE APPLY ARENA ARGUE ARISE ARMOR ARROW ASIDE ASSET ATLAS AUDIO AVOID AWAKE AWARD AWARE BACON BADGE BAKER BASIC BASIN BEACH BEARD BEAST BEGIN BELOW BENCH BERRY BIRTH BLACK BLADE BLAME BLANK BLAST BLAZE BLEND BLESS BLIND BLOCK BLOOM BOARD BOAST BONUS BOOST BOOTH BOUND BRAIN BRAND BRASS BREAD BREAK BREED BRICK BRIDE BRIEF BRING BRINK BRISK BROAD BROIL BROOK BROOM BROWN BRUSH BUILD BUILT BUNCH BURST CABIN CABLE CANDY CANAL CANDY CAPE CARGO CARRY CARVE CATCH CAUSE CEASE CHAIN CHAIR CHALK CHARM CHART CHASE CHEAP CHECK CHEEK CHEER CHESS CHEST CHIEF CHILD CHILL CHOIR CHORD CHOSE CHUNK CINCH CIVIC CLAIM CLASH CLASS CLEAN CLEAR CLERK CLIFF CLIMB CLING CLOAK CLOCK CLONE CLOSE CLOTH CLOUD CLOVE CLOWN COACH COAST COCOA COLON COLOR COMET COMIC CORAL CORNER COUCH COUGH COUNT COURT COVER CRACK CRAFT CRANE CRASH CRATE CRAWL CRAZY CREAM CREED CREEK CREEP CREST CRIME CRISP CROSS CROWD CROWN CRUEL CRUMB CRUSH CURVE CYCLE DAILY DAIRY DANCE DEALT DEBUT DECAY DECOR DELTA DENSE DEPTH DIARY DITCH DIVER DOZEN DRAFT DRAIN DRAMA DREAM DRESS DRIFT DRILL DRINK DRIVE DROVE DROWN DRUNK DUNES EAGER EAGLE EARLY EARTH EIGHT ELBOW ELDER ELECT ELITE EMPTY ENEMY ENJOY ENTER ENTRY EQUAL ERROR EVENT EVERY EXACT EXIST EXTRA FAINT FAIRY FAITH FALSE FANCY FATAL FAULT FAVOR FEAST FENCE FERRY FEST FETCH FEVER FIBER FIELD FIFTH FIFTY FIGHT FINAL FIRST FISH FIST FIVE FIXED FLAME FLASH FLEET FLESH FLOAT FLOCK FLOOD FLOOR FLOUR FLUID FLUTE FOCUS FORCE FORGE FORTH FORTY FORUM FOUND FRAME FRANK FRAUD FRESH FRIEND FROST FROWN FRUIT FUDGE FUNNY GAUGE GHOST GIANT GLIDE GLORY GLOVE GRACE GRADE GRAIN GRAND GRANT GRAPE GRASP GRASS GRAVE GREAT GREED GREEN GREET GRIEF GRILL GRIND GROVE GROWL GUEST GUIDE GUILD HABIT HANDY HAPPY HARSH HASTE HATCH HEART HEAVY HEDGE HELLO HOBBY HONEY HONOR HORSE HOTEL HOUSE HUMAN HUMID HUMOR HURRY IDEAL IMAGE INDEX INNER INPUT IRONY ISSUE IVORY JEWEL JOINT JOLLY JUDGE JUICE KNEEL KNIFE KNOCK KNOWN LABEL LABOR LARGE LASER LATER LAUGH LAYER LEARN LEASE LEAST LEAVE LEGAL LEMON LEVEL LIGHT LIMIT LINEN LIVER LOCAL LODGE LOGIC LOOSE LOWER LOYAL LUCKY LUNAR LUNCH LYRIC MAGIC MAJOR MAPLE MARCH MARSH MATCH MAYBE MAYOR MEDAL MEDIA MELON MERCY MERGE MERIT MERRY METER MIGHT MINER MINOR MINUS MIXED MODEL MONEY MONTH MORAL MOTOR MOUNT MOUSE MOUTH MOVIE MUSIC NAKED NASAL NASTY NAVAL NERVE NEVER NEWLY NIGHT NOBLE NOISE NORTH NOVEL NURSE OCCUR OCEAN OFFER OFTEN OLIVE ONION OPERA ORBIT ORDER ORGAN OTHER OTTER OUGHT OUTER OWNER OZONE PAINT PANEL PAPER PARTY PASTA PATCH PAUSE PEACE PEACH PEARL PEDAL PENNY PERCH PETAL PHASE PHONE PHOTO PIANO PIECE PILOT PINCH PITCH PIVOT PIXEL PLACE PLAIN PLANE PLANT PLATE PLAZA PLEAD PLUCK PLUMB POINT POLAR PORCH POUND POWER PRESS PRICE PRIDE PRIME PRINT PRIOR PRIZE PROBE PROMO PROUD PROVE PULSE PUNCH PUPIL PURE PYRE QUART QUEEN QUERY QUEST QUEUE QUICK QUIET QUILT QUIRK QUOTA QUOTE RADAR RADIO RAISE RALLY RANCH RANGE RAPID RATIO REACH REACT READY REALM REBEL REFER RELAY RENEW REPAY REPLY RHYME RIDER RIDGE RIFLE RIGHT RIGID RINSE RIVAL RIVER ROAST ROBIN ROBOT ROCKY ROGUE ROOST ROTOR ROUGH ROUND ROUTE ROYAL RURAL RUSTY SALAD SALLY SALT SANTA SATIN SAUCE SCALE SCARF SCENE SCENT SCOPE SCORE SCOUT SCRAP SCRUB SEDAN SEIZE SENSE SERVE SEVEN SHACK SHADE SHAFT SHAKE SHALE SHAME SHAPE SHARE SHARK SHARP SHAWL SHEEP SHEER SHEET SHELF SHELL SHIFT SHINE SHINY SHIRT SHOCK SHOOT SHORE SHORT SHOUT SHRUB SIEGE SIGHT SILLY SINCE SIXTH SKATE SKILL SKIRT SKULL SLATE SLEET SLEEP SLEET SLICE SLIDE SLIME SMALL SMART SMASH SMELL SMILE SMOKE SNACK SNAKE SNOW SOLAR SOLID SOLVE SORRY SOUND SOUTH SPACE SPARE SPARK SPEED SPELL SPEND SPICE SPILL SPINE SPIRE SPLIT SPOKE SPOON SPORT SPRAY SQUAD STACK STAFF STAGE STAIR STAKE STAMP STAND STARE START STATE STEAM STEEL STEEP STEER STERN STICK STIFF STILL STING STOCK STONE STOOL STORE STORM STORY STOUT STOVE STRAP STRAW STRAY STRIP STUCK STUDY STUFF STYLE SUGAR SUITE SUNNY SUPER SURGE SWEET SWELL SWEPT SWING SWORD TABLE TAUNT TEACH TEDDY TEMPO TENOR TENTH THANK THEFT THEME THERE THESE THICK THIEF THING THINK THIRD THORN THOSE THREE THROW THUMB TIGER TIGHT TIMER TITLE TOAST TODAY TOKEN TOOTH TOPIC TORCH TOTAL TOUCH TOUGH TOWER TOXIC TRACE TRACK TRADE TRAIL TRAIN TRAIT TRASH TREAT TREND TRIAL TRIBE TRICK TRUCK TRUNK TRUTH TULIP TWICE TWIST UMBRELLA UNCLE UNDER UNITE UNTIL UPPER UPSET URBAN USAGE USUAL VAGUE VALID VALUE VALVE VAPOR VAULT VEGAN VENUE VERSE VIDEO VIGOR VILLA VINYL VIRUS VISIT VITAL VIVID VOCAL VOICE VOTER WAGON WAIST WALTZ WASTE WATCH WATER WEARY WEAVE WEDDING WEEKLY WEIGH WHALE WHARF WHEAT WHIP WHISTLE WHITE WHOLE WHOSE WIDTH WITCH WOMAN WORLD WORRY WORSE WORST WORTH WOULD WOUND WOVEN WRAP WREATH WREST WRITE WRONG WROTE YACHT YEAST YIELD YOUNG YOUR YOUTH ZEBRA ZESTY').split(' ');
+
+  var boardEl = document.getElementById('board');
+  var kbEl = document.getElementById('keyboard');
+  var statusEl = document.getElementById('status');
+  var barEl = document.getElementById('bar');
+
+  var board = [];
+  var row = 0, col = 0, current = '';
+  var over = false, won = false;
+  var state = {};
+
+  var LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+  function todayIndex() {
+    var now = new Date();
+    var start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    // Count days from Dec 1 of the current or previous year.
+    var base = new Date(start.getFullYear(), 11, 1);
+    if (start < base) base = new Date(start.getFullYear() - 1, 11, 1);
+    var diff = Math.round((start - base) / 86400000);
+    return diff % DAYS.length;
+  }
+
+  var todayIdx = todayIndex();
+  var allowed = DAYS.length;
+
+  function loadState() {
+    try { state = JSON.parse(localStorage.getItem('xmas.wordle') || '{}'); } catch (e) { state = {}; }
+    if (typeof state.day !== 'number') { state.day = todayIdx; state.rows = []; state.done = false; }
+    // A new day resets the puzzle.
+    if (state.day !== todayIdx) { state = { day: todayIdx, rows: [], done: false }; }
+  }
+
+  function saveState() {
+    try { localStorage.setItem('xmas.wordle', JSON.stringify(state)); } catch (e) { /* ignore */ }
+  }
+
+  function target() { return DAYS[state.day % DAYS.length].w; }
+
+  function build() {
+    boardEl.innerHTML = '';
+    for (var r = 0; r < 6; r++) {
+      var rowEl = document.createElement('div');
+      rowEl.className = 'row';
+      for (var c = 0; c < 5; c++) {
+        var cell = document.createElement('div');
+        cell.className = 'cell';
+        rowEl.appendChild(cell);
+      }
+      boardEl.appendChild(rowEl);
+    }
+    board = Array.prototype.slice.call(boardEl.querySelectorAll('.cell'));
+
+    kbEl.innerHTML = '';
+    var rows = ['QWERTYUIOP'.split(''), 'ASDFGHJKL'.split(''), ['ENTER'].concat('ZXCVBNM'.split('')).concat(['BACK'])];
+    rows.forEach(function (keys, ri) {
+      var kr = document.createElement('div');
+      kr.className = 'krow';
+      keys.forEach(function (k) {
+        var b = document.createElement('button');
+        b.className = 'key' + (k.length > 1 ? ' wide' : '');
+        b.textContent = k === 'BACK' ? '⌫' : k;
+        b.setAttribute('data-key', k);
+        kr.appendChild(b);
+      });
+      kbEl.appendChild(kr);
+    });
+
+    barEl.innerHTML = '';
+    for (var i = 0; i < allowed; i++) {
+      var d = document.createElement('div');
+      barEl.appendChild(d);
+    }
+  }
+
+  function paint() {
+    var t = target();
+    for (var r = 0; r < 6; r++) {
+      for (var c = 0; c < 5; c++) {
+        var cell = board[r * 5 + c];
+        cell.className = 'cell';
+        var guess = state.rows[r];
+        var ch = '';
+        if (guess) {
+          ch = guess.word[c];
+          // Re-apply the scored colour so a submitted row keeps its feedback.
+          var res = guess.result[c];
+          if (res === 'correct') cell.classList.add('correct');
+          else if (res === 'close') cell.classList.add('close');
+          else if (res === 'wrong') cell.classList.add('wrong');
+        } else if (r === row) {
+          ch = c < col ? current[c] : '';
+          if (ch) cell.classList.add('filled');
+        }
+        cell.textContent = ch || '';
+      }
+    }
+    // keyboard states
+    var kbs = kbEl.querySelectorAll('.key');
+    for (var i = 0; i < kbs.length; i++) kbs[i].className = 'key' + (kbs[i].textContent === '⌫' ? ' wide' : '');
+    state.rows.forEach(function (guess) {
+      for (var i = 0; i < 5; i++) {
+        var letter = guess.word[i];
+        var res = guess.result[i];
+        var btn = kbEl.querySelector('[data-key="' + letter + '"]');
+        if (!btn) continue;
+        if (res === 'correct') btn.classList.add('correct');
+        else if (res === 'close' && !btn.classList.contains('correct')) btn.classList.add('close');
+        else if (res === 'wrong' && !btn.classList.contains('correct') && !btn.classList.contains('close')) btn.classList.add('wrong');
+      }
+    });
+    // day progress bar
+    var bars = barEl.querySelectorAll('div');
+    for (var i = 0; i < bars.length; i++) bars[i].className = (i <= state.day ? 'on' : '');
+  }
+
+  function score(word, answer) {
+    var res = ['wrong', 'wrong', 'wrong', 'wrong', 'wrong'];
+    var freq = {};
+    for (var i = 0; i < 5; i++) {
+      if (word[i] === answer[i]) res[i] = 'correct';
+      else freq[answer[i]] = (freq[answer[i]] || 0) + 1;
+    }
+    for (var i = 0; i < 5; i++) {
+      if (res[i] === 'correct') continue;
+      if (freq[word[i]] > 0) { res[i] = 'close'; freq[word[i]]--; }
+    }
+    return res;
+  }
+
+  function isValid(w) {
+    return EXTRA.indexOf(w) !== -1 || DAYS.some(function (d) { return d.w === w; });
+  }
+
+  function submit() {
+    if (over) return;
+    if (current.length < 5) { statusEl.textContent = 'Not enough letters'; return; }
+    if (!isValid(current)) { statusEl.textContent = 'Not a recognised word'; return; }
+
+    var answer = target();
+    var res = score(current, answer);
+    state.rows.push({ word: current, result: res });
+    current = ''; col = 0;
+
+    if (res.every(function (x) { return x === 'correct'; })) {
+      over = true; won = true;
+      statusEl.textContent = '🎉 Correct in ' + state.rows.length + '!';
+    } else if (state.rows.length >= 6) {
+      over = true;
+      statusEl.textContent = 'The word was ' + answer + '. Better luck next round!';
+    } else {
+      row = state.rows.length;
+      statusEl.textContent = 'Type a word and press Enter';
+    }
+    saveState();
+    paint();
+  }
+
+  function press(key) {
+    if (over) return;
+    if (key === 'ENTER') { submit(); return; }
+    if (key === 'BACK') {
+      if (col > 0) { current = current.slice(0, -1); col--; paint(); }
+      return;
+    }
+    if (col < 5) { current += key; col++; paint(); }
+  }
+
+  kbEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-key]');
+    if (b) press(b.getAttribute('data-key'));
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); press('ENTER'); return; }
+    if (e.key === 'Backspace') { e.preventDefault(); press('BACK'); return; }
+    var k = e.key.toUpperCase();
+    if (k.length === 1 && LETTERS.indexOf(k) !== -1) { e.preventDefault(); press(k); }
+  });
+
+  document.getElementById('newBtn').addEventListener('click', function () {
+    var next = (state.day + 1) % allowed;
+    state = { day: next, rows: [], done: false };
+    row = 0; col = 0; current = ''; over = false; won = false;
+    saveState(); paint();
+    statusEl.textContent = 'Playing ' + DAYS[next].d;
+  });
+
+  loadState();
+  row = state.rows.length;
+  over = state.rows.length >= 6 || (state.rows.length && state.rows[state.rows.length - 1].result.every(function (x) { return x === 'correct'; }));
+  build();
+  paint();
+  if (!state.rows.length) statusEl.textContent = DAYS[state.day].d + ' — ' + DAYS[state.day].c;
+  else if (over) statusEl.textContent = state.rows[state.rows.length - 1].result.every(function (x) { return x === 'correct'; })
+    ? '🎉 Correct in ' + state.rows.length + '!'
+    : 'The word was ' + target() + '.';
+})();
+</script>
+</body>
+</html>

@@ -44,6 +44,7 @@ HEAD = """<!DOCTYPE html>
 </footer>
 <script src="/assets/ad-config.js"></script>
 <script src="/assets/ad-banner.js"></script>
+<script src="/assets/app.js?v=r1" defer></script>
 
 <!-- Privacy-friendly analytics (self-hosted) -->
 <script defer data-domain="{DOMAIN}" data-api="{ANALYTICS_API}" src="{ANALYTICS_JS}"></script>

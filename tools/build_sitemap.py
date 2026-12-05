@@ -3,14 +3,14 @@
 Only indexable pages are listed. The embedded game builds and the redirect
 stubs are excluded because they must not compete with the page above them.
 
-Run:  py tools\build_sitemap.py
+Run:  py tools/build_sitemap.py
 """
 from __future__ import annotations
 
 from pathlib import Path
 
 ROOT = Path(r"D:\yy\christmas")
-SITE = "https://christmasgames.lol"
+from site_config import SITE
 TODAY = "2026-12-05"
 
 # (path, priority, changefreq, lastmod)

@@ -5,14 +5,14 @@ The playable builds now live at /games/<slug>/game.html with the page at
 same content and split ranking signals, so each one becomes a small
 canonical redirect stub.
 
-Run:  py tools\build_redirect_stubs.py
+Run:  py tools/build_redirect_stubs.py
 """
 from __future__ import annotations
 
 from pathlib import Path
 
 ROOT = Path(r"D:\yy\christmas")
-SITE = "https://christmasgames.lol"
+from site_config import SITE
 
 STUBS = {
     "christmas-wordle.html": ("christmas-wordle", "Christmas Wordle"),

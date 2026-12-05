@@ -4,7 +4,7 @@ The snippet is the Plausible CE v1 tracker with the hostname swapped to the
 self-hosted endpoint. It is byte-compatible with the original tracker apart
 from the host, so no other change is needed on the page.
 
-Run:  py tools\inject_analytics.py
+Run:  py tools/inject_analytics.py
 """
 from __future__ import annotations
 
@@ -12,12 +12,15 @@ import re
 from pathlib import Path
 
 ROOT = Path(r"D:\yy\christmas")
+import sys
+sys.path.insert(0, str(Path(__file__).parent))
+from site_config import DOMAIN, ANALYTICS_API, ANALYTICS_JS
 
 SNIPPET = (
     '<!-- Privacy-friendly analytics (self-hosted) -->\n'
-    '<script defer data-domain="christmasgames.lol" '
-    'data-api="https://analytics.over-dose.org/api/send" '
-    'src="https://analytics.over-dose.org/js/app.js"></script>'
+    f'<script defer data-domain="{DOMAIN}" '
+    f'data-api="{ANALYTICS_API}" '
+    f'src="{ANALYTICS_JS}"></script>'
 )
 
 

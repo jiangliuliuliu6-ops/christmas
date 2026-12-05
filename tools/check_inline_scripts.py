@@ -4,7 +4,7 @@ A single stray apostrophe inside a quoted string kills the whole script and
 leaves a blank game, so every inline <script> block is parsed with Node
 before the site is considered good.
 
-Run:  py tools\check_inline_scripts.py
+Run:  py tools/check_inline_scripts.py
 """
 from __future__ import annotations
 

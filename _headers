@@ -1,5 +1,5 @@
 # Cloudflare Pages _headers
-# christmasgames.lol — cache rules + framing permissions
+# christmas.puzzleflash.com — cache rules + framing permissions
 
 /
   X-Frame-Options: SAMEORIGIN

@@ -1,13 +1,13 @@
 """Generate the static legal / about pages.
 
-Run:  py tools\build_static_pages.py
+Run:  py tools/build_static_pages.py
 """
 from __future__ import annotations
 
 from pathlib import Path
 
 ROOT = Path(r"D:\yy\christmas")
-SITE = "https://christmasgames.lol"
+from site_config import SITE, DOMAIN, ANALYTICS_API, ANALYTICS_JS
 
 HEAD = """<!DOCTYPE html>
 <html lang="en">
@@ -46,7 +46,7 @@ HEAD = """<!DOCTYPE html>
 <script src="/assets/ad-banner.js"></script>
 
 <!-- Privacy-friendly analytics (self-hosted) -->
-<script defer data-domain="christmasgames.lol" data-api="https://analytics.over-dose.org/api/send" src="https://analytics.over-dose.org/js/app.js"></script>
+<script defer data-domain="{DOMAIN}" data-api="{ANALYTICS_API}" src="{ANALYTICS_JS}"></script>
 </body>
 </html>
 """
@@ -147,6 +147,9 @@ def main() -> None:
             desc=p["desc"],
             slug=slug,
             url=SITE,
+            DOMAIN=DOMAIN,
+            ANALYTICS_API=ANALYTICS_API,
+            ANALYTICS_JS=ANALYTICS_JS,
             body=p["body"],
         )
         (out_dir / "index.html").write_text(html, encoding="utf-8")

@@ -3,7 +3,7 @@
 The playable build runs inside an iframe on the page above it. Leaving the
 tracker in both would count one play twice.
 
-Run:  py tools\strip_analytics_from_embeds.py
+Run:  py tools/strip_analytics_from_embeds.py
 """
 from __future__ import annotations
 

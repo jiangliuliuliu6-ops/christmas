@@ -7,18 +7,18 @@ countdown to December 25. Every game runs entirely in the browser and is free to
 
 ## Games
 
-- [Christmas Wordle](https://christmasgames.lol/games/christmas-wordle/): Guess the five-letter Christmas word in six tries. A new festive word every day.
-- [Christmas Gift Merge](https://christmasgames.lol/games/christmas-gift-merge/): Merge presents and build the perfect gift tower, up to the Royal Present.
-- [Christmas Match](https://christmasgames.lol/games/christmas-match/): Flip festive cards and match all eight Christmas pairs in as few moves as possible.
-- [Frost Serpent](https://christmasgames.lol/games/frost-serpent/): Steer the winter serpent through the snow, collect ornaments and grow longer.
+- [Christmas Wordle](https://christmas.puzzleflash.com/games/christmas-wordle/): Guess the five-letter Christmas word in six tries. A new festive word every day.
+- [Christmas Gift Merge](https://christmas.puzzleflash.com/games/christmas-gift-merge/): Merge presents and build the perfect gift tower, up to the Royal Present.
+- [Christmas Match](https://christmas.puzzleflash.com/games/christmas-match/): Flip festive cards and match all eight Christmas pairs in as few moves as possible.
+- [Frost Serpent](https://christmas.puzzleflash.com/games/frost-serpent/): Steer the winter serpent through the snow, collect ornaments and grow longer.
 
 ## Tools
 
-- [How Many Days Until Christmas](https://christmasgames.lol/tools/christmas-countdown/): Live countdown showing days, hours, minutes and seconds until Christmas Day, December 25, in the visitor's own time zone. Also lists sleeps, weeks, weekends and working days remaining, and the weekday Christmas falls on for coming years.
+- [How Many Days Until Christmas](https://christmas.puzzleflash.com/tools/christmas-countdown/): Live countdown showing days, hours, minutes and seconds until Christmas Day, December 25, in the visitor's own time zone. Also lists sleeps, weeks, weekends and working days remaining, and the weekday Christmas falls on for coming years.
 
 ## About
 
-- [About](https://christmasgames.lol/about/): what the site is and how it works.
-- [Contact](https://christmasgames.lol/contact/): report a bug or suggest a game.
-- [Privacy](https://christmasgames.lol/privacy/): analytics, advertising and local storage.
-- [Terms](https://christmasgames.lol/terms/): terms of use.
+- [About](https://christmas.puzzleflash.com/about/): what the site is and how it works.
+- [Contact](https://christmas.puzzleflash.com/contact/): report a bug or suggest a game.
+- [Privacy](https://christmas.puzzleflash.com/privacy/): analytics, advertising and local storage.
+- [Terms](https://christmas.puzzleflash.com/terms/): terms of use.

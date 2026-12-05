@@ -4,109 +4,109 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
   <url>
-    <loc>https://christmasgames.lol/</loc>
+    <loc>https://christmas.puzzleflash.com/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmas.puzzleflash.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmas.puzzleflash.com/"/>
   </url>
 
   <url>
-    <loc>https://christmasgames.lol/games/christmas-wordle/</loc>
+    <loc>https://christmas.puzzleflash.com/games/christmas-wordle/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://christmasgames.lol/assets/related-1.webp</image:loc>
+      <image:loc>https://christmas.puzzleflash.com/assets/related-1.webp</image:loc>
       <image:title>Christmas Wordle</image:title>
     </image:image>
-    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/games/christmas-wordle/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/games/christmas-wordle/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmas.puzzleflash.com/games/christmas-wordle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmas.puzzleflash.com/games/christmas-wordle/"/>
   </url>
 
   <url>
-    <loc>https://christmasgames.lol/games/christmas-gift-merge/</loc>
+    <loc>https://christmas.puzzleflash.com/games/christmas-gift-merge/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://christmasgames.lol/assets/related-2.webp</image:loc>
+      <image:loc>https://christmas.puzzleflash.com/assets/related-2.webp</image:loc>
       <image:title>Christmas Gift Merge</image:title>
     </image:image>
-    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/games/christmas-gift-merge/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/games/christmas-gift-merge/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmas.puzzleflash.com/games/christmas-gift-merge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmas.puzzleflash.com/games/christmas-gift-merge/"/>
   </url>
 
   <url>
-    <loc>https://christmasgames.lol/games/christmas-match/</loc>
+    <loc>https://christmas.puzzleflash.com/games/christmas-match/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://christmasgames.lol/assets/related-3.webp</image:loc>
+      <image:loc>https://christmas.puzzleflash.com/assets/related-3.webp</image:loc>
       <image:title>Christmas Match</image:title>
     </image:image>
-    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/games/christmas-match/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/games/christmas-match/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmas.puzzleflash.com/games/christmas-match/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmas.puzzleflash.com/games/christmas-match/"/>
   </url>
 
   <url>
-    <loc>https://christmasgames.lol/games/frost-serpent/</loc>
+    <loc>https://christmas.puzzleflash.com/games/frost-serpent/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://christmasgames.lol/assets/related-4.webp</image:loc>
+      <image:loc>https://christmas.puzzleflash.com/assets/related-4.webp</image:loc>
       <image:title>Frost Serpent</image:title>
     </image:image>
-    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/games/frost-serpent/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/games/frost-serpent/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmas.puzzleflash.com/games/frost-serpent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmas.puzzleflash.com/games/frost-serpent/"/>
   </url>
 
   <url>
-    <loc>https://christmasgames.lol/tools/christmas-countdown/</loc>
+    <loc>https://christmas.puzzleflash.com/tools/christmas-countdown/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/tools/christmas-countdown/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/tools/christmas-countdown/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmas.puzzleflash.com/tools/christmas-countdown/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmas.puzzleflash.com/tools/christmas-countdown/"/>
   </url>
 
   <url>
-    <loc>https://christmasgames.lol/about/</loc>
+    <loc>https://christmas.puzzleflash.com/about/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/about/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmas.puzzleflash.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmas.puzzleflash.com/about/"/>
   </url>
 
   <url>
-    <loc>https://christmasgames.lol/contact/</loc>
+    <loc>https://christmas.puzzleflash.com/contact/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/contact/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmas.puzzleflash.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmas.puzzleflash.com/contact/"/>
   </url>
 
   <url>
-    <loc>https://christmasgames.lol/privacy/</loc>
+    <loc>https://christmas.puzzleflash.com/privacy/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/privacy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmas.puzzleflash.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmas.puzzleflash.com/privacy/"/>
   </url>
 
   <url>
-    <loc>https://christmasgames.lol/terms/</loc>
+    <loc>https://christmas.puzzleflash.com/terms/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://christmasgames.lol/terms/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmasgames.lol/terms/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://christmas.puzzleflash.com/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://christmas.puzzleflash.com/terms/"/>
   </url>
 
 </urlset>

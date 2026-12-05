@@ -1,4 +1,4 @@
-# robots.txt — christmasgames.lol
+# robots.txt — christmas.puzzleflash.com
 User-agent: *
 Allow: /
 
@@ -31,6 +31,6 @@ User-agent: Google-Extended
 Allow: /
 
 # Sitemap
-Sitemap: https://christmasgames.lol/sitemap.xml
+Sitemap: https://christmas.puzzleflash.com/sitemap.xml
 
-# Plain-text page map: https://christmasgames.lol/llms.txt
+# Plain-text page map: https://christmas.puzzleflash.com/llms.txt

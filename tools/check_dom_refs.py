@@ -6,7 +6,7 @@ access throws — which silently kills the whole script and leaves a blank
 game. The browser only surfaces that inside an iframe, so it is checked here
 before the site ships.
 
-Run:  py tools\check_dom_refs.py
+Run:  py tools/check_dom_refs.py
 """
 from __future__ import annotations
 

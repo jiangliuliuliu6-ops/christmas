@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(r"D:\yy\christmas")
-SITE = "https://christmasgames.lol"
+from site_config import SITE
 
 errors: list[str] = []
 warnings: list[str] = []

@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var SITE = 'https://christmasgames.lol';
+  var SITE = 'https://christmas.puzzleflash.com';
 
   // ---- language -------------------------------------------------------
   var LANGS = ['en', 'fr', 'de', 'ja', 'pt'];

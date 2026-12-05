@@ -14,7 +14,7 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(r"D:\yy\christmas")
-SITE = "https://christmasgames.lol"
+from site_config import SITE, DOMAIN, ANALYTICS_API, ANALYTICS_JS
 
 GAMES = [
     {
@@ -279,7 +279,7 @@ TEMPLATE = """<!DOCTYPE html>
 <script src="/assets/app.js?v=r1" defer></script>
 
 <!-- Privacy-friendly analytics (self-hosted) -->
-<script defer data-domain="christmasgames.lol" data-api="https://analytics.over-dose.org/api/send" src="https://analytics.over-dose.org/js/app.js"></script>
+<script defer data-domain="{DOMAIN}" data-api="{ANALYTICS_API}" src="{ANALYTICS_JS}"></script>
 </body>
 </html>
 """
@@ -358,6 +358,9 @@ def main() -> None:
             lead=g["lead"],
             extra=g["extra"],
             url=SITE,
+            DOMAIN=DOMAIN,
+            ANALYTICS_API=ANALYTICS_API,
+            ANALYTICS_JS=ANALYTICS_JS,
             steps=steps,
             features=features,
             faq=faq,

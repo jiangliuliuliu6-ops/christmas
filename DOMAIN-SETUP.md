@@ -69,6 +69,6 @@ RDAP 实测这几个仍然可注册：
 - 4 个自建游戏 + 倒计时工具页 + about/contact/privacy/terms + 真 404 页
 - SEO 基座：canonical / hreflang / OG / Twitter Card / JSON-LD（WebSite + ItemList + VideoGame + FAQPage + WebApplication）
 - Adsterra Social Bar + banner 全部页面接入，`data-cfasync="false"`，每页只加载一次
-- 自建统计 `analytics.over-dose.org`：站点已注册（id 62），上报端点修正为 `/api/event`
+- 统计走 `data.1back.link`（Plausible v1，页面 snippet 里的 `data-api` 为 `/api/send`）
 - 26 个现有站共 952 个页面挂了低调导流入口（dofollow + 新窗口 + 页脚小字）
 - IndexNow key 已生成并发布在 `/indexnow-key.txt`

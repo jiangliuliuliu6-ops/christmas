@@ -26,12 +26,12 @@ DOMAIN = "christmas.puzzleflash.com"
 
 # The analytics backend keys on its own hostname, not on the site being
 # tracked, so this stays pointed at the shared collector.
-# The ingest route is /api/event — the tracker reads its endpoint from the
+# The ingest route is /api/send — the tracker reads its endpoint from the
 # data-api attribute, so this attribute must name the real route.
-ANALYTICS_API = "https://analytics.over-dose.org/api/event"
-ANALYTICS_JS = "https://analytics.over-dose.org/js/app.js"
+ANALYTICS_API = "https://data.1back.link/api/send"
+ANALYTICS_JS = "https://data.1back.link/js/app.js"
 
-# Self-hosted, privacy-friendly analytics collector.
+# Privacy-friendly analytics collector.
 ANALYTICS_DOMAIN = DOMAIN
 
 # Brand display name used in titles and structured data.

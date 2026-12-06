@@ -8,7 +8,7 @@ import json
 import urllib.error
 import urllib.request
 
-URL = "https://analytics.over-dose.org/api/event"
+URL = "https://data.1back.link/api/send"
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
